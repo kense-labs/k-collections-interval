@@ -2,6 +2,12 @@
 
 All notable changes to `k-collections-interval` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `has_overlap`, `contains_point`, `stab`, `count_overlaps`, and `clear` operations to `collections_interval`.
+- Extended E2E tests and verification model to cover the new interval query and reset APIs.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

@@ -3,8 +3,15 @@
 建议导入名为 `collections_interval`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-overlaps(input, options) -> Result
-interval_diagnostic(error) -> Diagnostic
+put(t: Tree&, s: Span) -> i64
+erase(t: Tree&, lo: i64, hi: i64) -> i64
+overlaps(t: Tree&, lo: i64, hi: i64, out: Span[>..]&) -> i64
+has_overlap(t: Tree&, lo: i64, hi: i64) -> bool
+contains_point(t: Tree&, p: i64) -> bool
+stab(t: Tree&, p: i64, out: Span[>..]&) -> i64
+count_overlaps(t: Tree&, lo: i64, hi: i64) -> i64
+clear(t: Tree&)
+interval_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

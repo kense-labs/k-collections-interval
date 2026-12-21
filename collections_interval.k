@@ -86,3 +86,34 @@ recursive fn visit(t: Tree&, id: i64, lo: i64, hi: i64, out: Span[>..]&) {
 inline fn overlaps(t: Tree&, lo: i64, hi: i64, out: Span[>..]&) -> i64 {
     if lo >= hi { return 1; } let root = t.root; visit(t, root, lo, hi, out); return 0;
 }
+recursive fn any_overlap(t: Tree&, id: i64, lo: i64, hi: i64) -> bool {
+    if id < 0 || id >= t.nodes.len || t.nodes[id].high <= lo { return false; }
+    let n = t.nodes[id];
+    if n.span.lo < hi && n.span.hi > lo { return true; }
+    if any_overlap(t, n.left, lo, hi) { return true; }
+    if n.span.lo >= hi { return false; }
+    return any_overlap(t, n.right, lo, hi);
+}
+recursive fn count_visit(t: Tree&, id: i64, lo: i64, hi: i64) -> i64 {
+    if id < 0 || id >= t.nodes.len || t.nodes[id].high <= lo { return 0; }
+    let n = t.nodes[id];
+    var c = count_visit(t, n.left, lo, hi);
+    if n.span.lo >= hi { return c; }
+    if n.span.hi > lo { c += 1; }
+    return c + count_visit(t, n.right, lo, hi);
+}
+inline fn clear(t: Tree&) {
+    t.root = -1; t.free = -1; t.size = 0; t.nodes.clear();
+}
+inline fn has_overlap(t: Tree&, lo: i64, hi: i64) -> bool {
+    if lo >= hi { return false; } let root = t.root; return any_overlap(t, root, lo, hi);
+}
+inline fn contains_point(t: Tree&, p: i64) -> bool {
+    let root = t.root; return any_overlap(t, root, p, p + 1);
+}
+inline fn stab(t: Tree&, p: i64, out: Span[>..]&) -> i64 {
+    let before = out.len; let root = t.root; visit(t, root, p, p + 1, out); return out.len - before;
+}
+inline fn count_overlaps(t: Tree&, lo: i64, hi: i64) -> i64 {
+    if lo >= hi { return 0; } let root = t.root; return count_visit(t, root, lo, hi);
+}

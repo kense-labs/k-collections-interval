@@ -18,5 +18,14 @@ fn main() {
     assert(collections_interval::interval_diagnostic(collections_interval::erase(t, 0, 0)) == "empty or reversed" && t.size == 251);
     for j in 251 { let i = j * 73 % 251; ref[i] = 0; assert(collections_interval::erase(t, i, i + 1 + i % 13) == 0 && collections_interval::erase(t, i, i + 1 + i % 13) == 3); inspect(t, ref[..]); }
     var b = collections_interval::Tree { .. }; assert(collections_interval::put(b, collections_interval::Span { lo: 0, hi: 1, value: 1 }) == 0 && b.size == 1 && t.size == 0);
+    assert(collections_interval::put(b, collections_interval::Span { lo: 0, hi: 5, value: 2 }) == 0);
+    assert(collections_interval::put(b, collections_interval::Span { lo: 3, hi: 7, value: 3 }) == 0);
+    assert(collections_interval::has_overlap(b, 4, 6) && !collections_interval::has_overlap(b, 7, 9) && !collections_interval::has_overlap(b, 5, 5));
+    assert(collections_interval::contains_point(b, 0) && collections_interval::contains_point(b, 4) && !collections_interval::contains_point(b, 7));
+    assert(collections_interval::count_overlaps(b, 0, 1) == 2 && collections_interval::count_overlaps(b, 3, 5) == 2 && collections_interval::count_overlaps(b, 8, 9) == 0 && collections_interval::count_overlaps(b, 5, 5) == 0);
+    var stab_out: collections_interval::Span[>..] = [];
+    assert(collections_interval::stab(b, 0, stab_out) == 2 && stab_out.len == 2);
+    collections_interval::clear(b);
+    assert(b.size == 0 && !collections_interval::has_overlap(b, 0, 10) && !collections_interval::contains_point(b, 0));
     print("E2E OK");
 }
